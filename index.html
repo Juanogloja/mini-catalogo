@@ -1,7 +1,64 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pocket Catalog</title><link rel="stylesheet" href="./app.css"><style>
-.catalog-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.full{grid-column:1/-1}.products{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.65rem}.products li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.8rem;padding:.7rem;border:1px solid currentColor;border-radius:.7rem;overflow-wrap:anywhere}.actions{display:flex;gap:.5rem;flex-wrap:wrap}.empty{opacity:.75}.catalog-form input,.catalog-form textarea{width:100%;box-sizing:border-box} @media(max-width:520px){.catalog-form{grid-template-columns:1fr}.products li{gap:.4rem}}
-</style></head><body><main class="shell"><header class="top"><a href="https://juano-labs.juano-xd-gl.chatgpt.site/">← Back to Juano Labs</a><h1>Pocket Catalog</h1><p>Make a product catalog you can share as a file or open offline.</p></header>
-<section class="panel" aria-labelledby="datos"><h2 id="datos">Your business</h2><div class="catalog-form"><label class="field" for="business">Business name<input id="business" maxlength="80" placeholder="e.g. North Studio"></label><label class="field" for="whatsapp">WhatsApp (optional)<input id="whatsapp" maxlength="24" type="tel" autocomplete="tel" placeholder="+593 99 999 9999"></label></div><p><small>Use an international number or a 10-digit Ecuadorian mobile number.</small></p></section>
-<section class="panel" aria-labelledby="add"><h2 id="add">Add a product</h2><form class="catalog-form" id="entry"><label class="field" for="product">Product name<input id="product" required maxlength="80" placeholder="e.g. T-shirt"></label><label class="field" for="price">Price in USD<input id="price" required inputmode="decimal" maxlength="12" placeholder="e.g. 12.50"></label><label class="field full" for="description">Description (optional)<textarea id="description" maxlength="180" rows="2" placeholder="Color, size, or another useful detail"></textarea></label><div class="actions full"><button type="submit">Add product</button></div></form></section>
-<section class="panel" aria-labelledby="preview"><h2 id="preview">Preview</h2><div class="result"><h3 id="preview-name">My Catalog</h3><p class="empty" id="empty">No products yet.</p><ul class="products" id="products"></ul></div><div class="actions"><button type="button" id="download">Download HTML catalog</button><button type="button" id="copy">Copy catalog as text</button></div><p id="status" role="status" aria-live="polite"></p></section><footer class="actions" aria-label="More from Juano Labs"><a href="https://www.instagram.com/diegx_xd_gl/" target="_blank" rel="noopener noreferrer">Made something cool? Tag and follow @diegx_xd_gl.</a></footer></main><script src="./app.js"></script></body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Catálogo · Crea tu tienda con pedidos por WhatsApp gratis · Juano Labs</title>
+<meta name="description" content="Crea un catálogo de productos con fotos, carrito y pedidos por WhatsApp. Descárgalo como un solo archivo HTML y compártelo. Sin comisiones ni cuenta.">
+<meta property="og:title" content="Mini Catálogo 🛍️ · Tu tienda con pedidos por WhatsApp">
+<meta property="og:description" content="Fotos, carrito y pedidos por WhatsApp en un solo archivo. Gratis.">
+<meta property="og:image" content="https://juanogloja.github.io/mini-catalogo/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+<link rel="stylesheet" href="assets/jl.css">
+<style>
+.phone{width:min(100%,390px);height:720px;margin:0 auto;border-radius:44px;border:10px solid #000;background:#000;box-shadow:0 0 0 2px #333,var(--shadow);overflow:hidden}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+.prods{display:grid;gap:.6rem}
+.prod{display:grid;grid-template-columns:64px 1fr auto;gap:.6rem;align-items:start;padding:.6rem;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.prod .ph{width:64px;height:64px;border-radius:12px;background:var(--card2) center/cover;display:grid;place-items:center;cursor:pointer;font-size:1.4rem;border:1px dashed var(--line2)}
+.prod .f{display:grid;grid-template-columns:1fr 6rem;gap:.35rem}
+.prod .f .wide{grid-column:1/-1}
+.prod .in{padding:.5rem .6rem;font-size:.9rem}
+.prod .act{display:grid;gap:.3rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.temas{display:flex;gap:.4rem}
+.temas button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.temas button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #000}
+</style>
+<script defer src="assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="mini-catalogo">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Sin comisiones · Sin cuenta</span>
+    <h1>Tu tienda con pedidos por <span class="g">WhatsApp</span>.</h1>
+    <p class="lead">Sube tus productos, elige un estilo y descarga tu catálogo: un solo archivo con carrito que te manda los pedidos al WhatsApp.</p>
+  </section>
+  <div class="grid2">
+    <section class="card stack" aria-label="Editor del catálogo">
+      <div class="two">
+        <div><label class="l" for="tienda">Nombre de tu tienda</label><input class="in" id="tienda" maxlength="40"></div>
+        <div><label class="l" for="wa">Tu WhatsApp (con código de país)</label><input class="in" id="wa" inputmode="tel" maxlength="20" placeholder="593991234567"></div>
+        <div><label class="l" for="ig">Tu Instagram (opcional)</label><input class="in" id="ig" maxlength="31" placeholder="@tu_tienda"></div>
+        <div><label class="l" for="moneda">Moneda</label><select class="in" id="moneda"><option>USD</option><option>EUR</option><option>MXN</option><option>COP</option><option>PEN</option><option>ARS</option><option>CLP</option></select></div>
+      </div>
+      <div><label class="l" for="lema">Frase corta</label><input class="in" id="lema" maxlength="80"></div>
+      <div class="row between"><span class="l" style="margin:0">Estilo</span><div class="temas" id="temas"></div></div>
+      <div class="row between"><span class="l" style="margin:0">Productos</span><button class="btn sm" id="add" type="button">+ Producto</button></div>
+      <div class="prods" id="prods"></div>
+      <div class="row">
+        <button class="btn p big" id="descargar" type="button">⬇️ Descargar mi tienda</button>
+        <button class="btn" id="exportar" type="button">💾 Respaldo</button>
+        <label class="btn ghost" for="importar">📂 Abrir respaldo</label><input type="file" id="importar" accept="application/json" class="sr">
+      </div>
+      <p class="dim" style="font-size:.82rem;margin:0">Se guarda solo en este navegador. Sube el archivo descargado a GitHub Pages, Netlify o mándalo por WhatsApp. Las fotos se comprimen para que pese poco.</p>
+    </section>
+    <section aria-label="Vista previa en el celular">
+      <div class="phone"><iframe id="preview" title="Vista previa de tu tienda" sandbox="allow-scripts"></iframe></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
