@@ -1,6 +1,7 @@
 'use strict';
 const by = id => document.getElementById(id);
 const products = [];
+let lastRemoved = null;
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 function parsePrice(input) {
@@ -22,6 +23,11 @@ function render() {
   by('preview-name').textContent = businessName();
   by('empty').hidden = products.length > 0;
   by('download').disabled = by('copy').disabled = products.length === 0;
+  const undo = by('undo-remove');
+  if (undo) {
+    undo.hidden = undo.disabled = !lastRemoved;
+    if (lastRemoved) undo.setAttribute('aria-label', 'Undo removal of ' + lastRemoved.item.name);
+  }
   const list = by('products');
   list.replaceChildren();
   products.forEach((item, index) => {
@@ -42,7 +48,8 @@ function render() {
     remove.setAttribute('aria-label', 'Remove ' + item.name);
     remove.addEventListener('click', () => {
       const removed = products.splice(index, 1)[0];
-      render(); status('Removed ' + removed.name + '.');
+      lastRemoved = { item: removed, index };
+      render(); status('Removed ' + removed.name + '. You can undo this.');
       const control = list.children[Math.min(index, list.children.length - 1)]?.querySelector('button');
       (control || by('product')).focus();
     });
@@ -61,6 +68,15 @@ by('entry').addEventListener('submit', event => {
   if (!name || cents === null) { status('Enter a product name and a valid price, such as 12.50.'); (name ? by('price') : by('product')).focus(); return; }
   products.push({name, cents, description: by('description').value.trim()});
   by('entry').reset(); render(); status('Product added.'); by('product').focus();
+});
+by('undo-remove')?.addEventListener('click', () => {
+  if (!lastRemoved) return;
+  const { item, index } = lastRemoved;
+  lastRemoved = null;
+  products.splice(index, 0, item);
+  render();
+  status('Restored ' + item.name + '.');
+  (by('products').children[index]?.querySelector('button') || by('product')).focus();
 });
 by('business').addEventListener('input', () => { by('preview-name').textContent = businessName(); });
 function exportContact() {
